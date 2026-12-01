@@ -1,0 +1,21 @@
+{% extends "salao/print_base.html" %}{% load salao_extras %}
+{% block paginas %}
+<div class="page">
+  <div class="decl">
+    <h2>DECLARAÇÃO SOBRE A SITUAÇÃO ESTRUTURAL DO IMÓVEL (ATUAL)</h2>
+    <p>Eu, <span class="sublinhado">{{ o.proprietario|default:"__________________________________" }}</span>, inscrito no CPF sob n.º
+    <span class="sublinhado">{{ o.cpf|default:"______________________" }}</span>, residente à
+    <span class="sublinhado">{{ o.residente|default:"______________________________" }}</span>, proprietário do imóvel situado a
+    <span class="sublinhado">{{ o.imovel|default:"______________________________________" }}</span>, atualmente locado para a
+    <b>IGREJA PENTECOSTAL DEUS É AMOR</b>, entidade religiosa, inscrita no CNPJ/MF sob n.º 43.208.040/0001-36,
+    {% if o.tipo == "perfeito" %}{{ o.texto_perfeito }}{% else %}{{ o.texto_reparos }}{% endif %}</p>
+    {% if o.tipo == "reparos" %}
+    <div style="line-height:2.1">
+      {% for r in o.reparos %}<div>{{ forloop.counter }}. <span class="sublinhado" style="display:inline-block;min-width:140mm">{{ r }}</span></div>{% endfor %}
+    </div>
+    {% endif %}
+    <div class="ass">LOCADOR: <span class="sublinhado">{{ o.locador_assinatura|default:"________________________________" }}</span><br>
+    CPF: <span class="sublinhado">{{ o.locador_cpf|default:"______________________" }}</span></div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "salao/base.html" %}
+{% block conteudo %}
+<h1>{{ titulo }}</h1>
+<p><a class="btn ok" href="{% url 'salao:novo' slug %}">+ Novo</a></p>
+<table class="lista">
+<tr><th>Registro</th><th>Atualizado em</th><th>Ações</th></tr>
+{% for o in objetos %}
+<tr>
+  <td>{{ o }}</td><td>{{ o.atualizado_em|date:"d/m/Y H:i" }}</td>
+  <td>
+    <a class="btn" href="{% url 'salao:editar' slug o.pk %}">Editar</a>
+    <a class="btn sec" href="{% url 'salao:imprimir' slug o.pk %}" target="_blank">Imprimir</a>
+    {% if slug == 'solicitacoes' %}<a class="btn sec" href="{% url 'salao:processo' o.pk %}">Processo</a>{% endif %}
+    <a class="btn warn" href="{% url 'salao:excluir' slug o.pk %}">Excluir</a>
+  </td>
+</tr>
+{% empty %}<tr><td colspan="3">Nenhum registro ainda.</td></tr>{% endfor %}
+</table>
+{% endblock %}

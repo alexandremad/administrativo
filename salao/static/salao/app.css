@@ -1,0 +1,24 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; margin: 0; background: #f3f4f6; color: #111; }
+header.top { background: #0b4f9c; color: #fff; padding: 10px 24px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+header.top a { color: #fff; text-decoration: none; font-weight: 600; }
+header.top a:hover { text-decoration: underline; }
+header.top .brand { font-size: 18px; margin-right: 12px; }
+main { max-width: 1050px; margin: 24px auto; padding: 0 16px; }
+h1 { font-size: 22px; }
+.card { background: #fff; border: 1px solid #d1d5db; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.btn { display: inline-block; background: #0b4f9c; color: #fff; padding: 8px 14px; border-radius: 6px; border: 0; text-decoration: none; cursor: pointer; font-size: 14px; }
+.btn.sec { background: #6b7280; } .btn.warn { background: #b91c1c; } .btn.ok { background: #15803d; }
+table.lista { width: 100%; border-collapse: collapse; background: #fff; }
+table.lista th, table.lista td { border-bottom: 1px solid #e5e7eb; padding: 8px; text-align: left; font-size: 14px; }
+fieldset { border: 1px solid #9ca3af; border-radius: 6px; margin: 0 0 16px; background: #fff; padding: 12px 14px; }
+legend { font-weight: 700; padding: 0 6px; color: #0b4f9c; }
+.campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 14px; }
+.campo label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 3px; }
+.campo input[type=text], .campo input[type=date], .campo input[type=number], .campo select, .campo textarea { width: 100%; padding: 7px; border: 1px solid #9ca3af; border-radius: 4px; font: inherit; }
+.campo.largo { grid-column: 1 / -1; }
+.campo.check label { display: inline; font-weight: 400; font-size: 14px; }
+.errorlist { color: #b91c1c; margin: 2px 0; padding-left: 16px; font-size: 12px; }
+.msg { background: #dcfce7; border: 1px solid #86efac; padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; }
+.acoes { position: sticky; bottom: 0; background: #f3f4f6; padding: 10px 0; display: flex; gap: 8px; flex-wrap: wrap; }

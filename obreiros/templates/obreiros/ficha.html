@@ -1,0 +1,250 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>FICHA DE CADASTRO DE OBREIRO</title>
+<link rel="stylesheet" href="{% static 'obreiros/ficha.css' %}">
+</head>
+<body>
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+<div class="barra no-print">
+  <a href="{% url 'obreiros:lista' %}">VOLTAR</a>
+  <button type="submit">SALVAR</button>
+  <button type="button" onclick="window.print()">IMPRIMIR</button>
+</div>
+{% for m in messages %}<div class="msg no-print">{{ m }}</div>{% endfor %}
+{% if form.errors or filhos.total_error_count or gestoes.total_error_count %}
+<div class="erros no-print">Corrija os campos com erro: {{ form.errors }}{{ filhos.errors }}{{ gestoes.errors }}</div>
+{% endif %}
+{{ filhos.management_form }}{{ gestoes.management_form }}
+
+{# ================= FOLHA 1 ================= #}
+<div class="folha">
+  <div class="foto-box">
+    <span style="font-size:8px;font-weight:bold">FOTO 3X4</span>
+    <span style="font-size:7px">Irmãos de paletó e gravata</span>
+    {% if obj.foto %}<img src="{{ obj.foto.url }}" alt="Foto">{% endif %}
+    <span class="no-print" style="position:relative">{{ form.foto }}</span>
+  </div>
+  <div class="header logo-box">
+    <img src="{% static 'obreiros/img/horizontal_portugues.png' %}" alt="Logo">
+    <h2 style="margin:0;color:red;font-size:18px">FICHA DE CADASTRO DE OBREIRO(A)</h2>
+    <p style="margin:5px 0 0;font-size:7px;color:#000;font-weight:bold;text-transform:uppercase">
+      FORMULÁRIOS INCOMPLETOS, ILEGÍVEIS E RASURADOS SERÃO DESCONSIDERADOS</p>
+  </div>
+
+  <div class="secao">DADOS PESSOAIS</div>
+  <div class="linha"><label>NOME:</label>{{ form.nome }}</div>
+  <div class="linha"><label>ENDEREÇO:</label>{{ form.endereco }}<label>Nº:</label>{{ form.numero }}<label>COMPLEMENTO:</label>{{ form.complemento }}</div>
+  <div class="linha"><label>BAIRRO:</label>{{ form.bairro }}<label>CIDADE:</label>{{ form.cidade }}<label>UF:</label>{{ form.uf }}</div>
+  <div class="linha"><label>RG:</label>{{ form.rg }}<label>CPF:</label>{{ form.cpf }}<label>PASSAPORTE:</label>{{ form.passaporte }}</div>
+  <div class="linha"><label>CIDADE DE NASC.:</label>{{ form.cidade_nasc }}<label>UF:</label>{{ form.uf_nasc }}<label>DATA DE NASC.:</label>{{ form.data_nasc }}</div>
+  <div class="linha"><label>ESTADO CIVIL:</label>{{ form.estado_civil }}<label>DATA DE CASAMENTO:</label>{{ form.data_casamento }}</div>
+  <div class="linha"><label>FONE:</label>{{ form.fone }}<label>E-MAIL:</label>{{ form.email }}</div>
+  <div class="linha"><label>NOME DO PAI:</label>{{ form.nome_pai }}</div>
+  <div class="linha"><label>NOME DA MÃE:</label>{{ form.nome_mae }}</div>
+  <div class="linha"><label>PROFISSÃO:</label>{{ form.profissao }}</div>
+  <div class="linha"><label>OCUPAÇÃO QUE ESTÁ EXERCENDO NO MOMENTO:</label>{{ form.ocupacao_atual }}</div>
+
+  <div class="secao">DADOS FAMILIARES</div>
+  <div class="linha"><label>TEM FILHOS?</label>{% include "obreiros/_sn.html" with field=form.tem_filhos %}
+    <label>Nº DE DEPENDENTES (</label>{{ form.num_dependentes }}<label>)</label>
+    <label style="margin-left:10px;font-size:6px">OBS. ANEXAR CERTIDÃO DE NASCIMENTO DOS DEPENDENTES.</label></div>
+  {% for f in filhos %}{{ f.id }}
+  <div class="linha"><label>NOME DO FILHO (A):</label>{{ f.nome }}<label>DATA DE NASC.:</label>{{ f.data_nasc }}</div>
+  {% endfor %}
+  <div class="linha"><label>NOME DO CONJUGE:</label>{{ form.conjuge_nome }}<label>DATA DE NASC.:</label>{{ form.conjuge_data_nasc }}</div>
+  <div class="linha"><label>ELE(A) É CRENTE?</label>{% include "obreiros/_sn.html" with field=form.conjuge_crente %}
+    <label>DE OUTRO MINISTÉRIO? QUAL?</label>{{ form.conjuge_ministerio }}</div>
+
+  <div class="secao">DADOS MINISTERIAIS DO(A) OBREIRO(A)</div>
+  <div class="linha"><label>EM QUAL DENOMINAÇÃO VOCÊ ACEITOU A JESUS?</label>{{ form.denominacao_conversao }}</div>
+  <div class="linha"><label>DATA DA SUA CONVERSÃO:</label>{{ form.data_conversao }}<label>DATA DO BATISMO NAS ÁGUAS:</label>{{ form.data_batismo }}</div>
+  <div class="linha"><label>FUNÇÃO:</label>{% include "obreiros/_sn.html" with field=form.funcao multi=1 %}</div>
+  <div class="linha"><label>ORDENAÇÃO À COOPERADOR (A):</label>{{ form.ord_cooperador }}<label>ORDENAÇÃO À DIÁCONO:</label>{{ form.ord_diacono }}</div>
+  <div class="linha"><label>ORDENAÇÃO À PRESBÍTERO:</label>{{ form.ord_presbitero }}<label>ORDENAÇÃO À VOLUNTÁRIO (A) FINANCEIRO (A):</label>{{ form.ord_vol_financeiro }}</div>
+  <div class="linha"><label>ORDENAÇÃO À EVANGELISTA:</label>{{ form.ord_evangelista }}</div>
+  <div class="linha"><label>POSSUI CREDENCIAL?</label>{% include "obreiros/_sn.html" with field=form.possui_credencial %}</div>
+  <div class="linha"><label>RECEBE PREBENDA?</label>{% include "obreiros/_sn.html" with field=form.recebe_prebenda %}
+    <label>HÁ QUANTO TEMPO?:</label>{{ form.prebenda_tempo }}<label>DESDE:</label>{{ form.prebenda_desde }}</div>
+  <div class="linha"><label>VOCÊ DIRIGE ALGUMA IPDA</label>{% include "obreiros/_sn.html" with field=form.dirige_ipda %}
+    <label>QUAL?:</label>{{ form.dirige_qual }}</div>
+  <div class="linha"><label>ENDEREÇO DA ATUAL CONGREGAÇÃO</label>{{ form.cong_endereco }}</div>
+  <div class="linha"><label>BAIRRO:</label>{{ form.cong_bairro }}<label>CIDADE:</label>{{ form.cong_cidade }}<label>UF:</label>{{ form.cong_uf }}</div>
+  <div class="linha"><label>CEP:</label>{{ form.cong_cep }}<label>DIRIGENTE:</label>{{ form.cong_dirigente }}
+    <label>TEL.: (</label>{{ form.cong_ddd }}<label>)</label>{{ form.cong_tel }}</div>
+  <div class="linha"><label>SEDE SETORIAL:</label>{{ form.sede_setorial }}<label>SUCURSAL:</label>{{ form.sucursal }}</div>
+</div>
+
+{# ================= FOLHA 2 ================= #}
+<div class="folha">
+  <div class="secao">CONTINUAÇÃO - DADOS MINISTERIAIS</div>
+  <div class="linha"><label>VOCÊ JÁ DIRIGIU ALGUMA IGREJA NO EXTERIOR?</label>{% include "obreiros/_sn.html" with field=form.dirigiu_exterior %}</div>
+  <div class="linha"><label>EM QUAIS CIDADES?</label>{{ form.exterior_cidades }}</div>
+  <div class="linha"><label>QUAIS PAÍSES?</label>{{ form.exterior_paises }}</div>
+  <div class="linha" style="margin-top:10px"><label>VOCÊ OU ALGUÉM DA SUA FAMÍLIA CONTRAIU ALGUMA DOENÇA NAS CIDADES OU PAÍSES ACIMA?</label></div>
+  <div class="linha">{% include "obreiros/_sn.html" with field=form.doenca_exterior %}
+    <label>QUEM?</label>{{ form.doenca_quem }}<label>QUAIS?</label>{{ form.doenca_quais }}</div>
+  <div class="linha"><label>POR QUAL MOTIVO VOLTOU PARA O BRASIL?</label></div>
+  <div class="linha">{{ form.motivo_volta }}</div>
+  <div class="linha" style="margin-top:10px"><label>FALA ALGUM IDIOMA FLUENTE?</label>{% include "obreiros/_sn.html" with field=form.fala_idioma %}
+    <label>QUAIS?</label>{{ form.idiomas }}</div>
+  <div class="linha"><label>GRAU DE ESCOLARIDADE</label>{{ form.escolaridade }}</div>
+  <div class="linha sem-borda" style="margin-top:10px"><label>EM SUA OPINIÃO, QUAL IPDA VOCÊ OBTEVE UM MAIOR DESEMPENHO EM RELAÇÃO AO SEU MINISTÉRIO PESSOAL? EM QUAL ANO?</label></div>
+  <div class="linha">{{ form.melhor_ipda }}</div>
+  <div class="linha" style="margin-top:10px"><label>ALGUÉM VEZ FOI DISCIPLINADO?</label>{% include "obreiros/_sn.html" with field=form.disciplinado %}
+    <label>QUANTAS VEZES?</label>{{ form.disciplinado_vezes }}</div>
+  <div class="linha"><label>DELAS: MOTIVO:</label></div>
+  <div class="linha">{{ form.disciplina_motivo }}</div>
+  <div class="linha" style="margin-top:10px"><label>JÁ FEZ ALGUM CURSO MINISTERIAL?</label>{% include "obreiros/_sn.html" with field=form.curso_ministerial %}
+    <label>QUAL?</label>{{ form.curso_qual }}</div>
+  <br>
+  <h2 style="margin:0;font-size:11px;color:#000080">ABAIXO ESCREVA QUAIS IPDAS VOCÊ DIRIGIU, EM QUE ANO E QUANTO TEMPO DUROU SUA GESTÃO EM CADA UMA</h2>
+  <br>
+  {% for g in gestoes %}{{ g.id }}
+  <div class="linha"><label>ANO:</label>{{ g.ano }}<label>IPDA:</label>{{ g.ipda }}<label>UF:</label>{{ g.uf }}<label>TEMPO:</label>{{ g.tempo }}</div>
+  {% endfor %}
+  <div class="linha"><label>OBS.:</label></div>
+  <div class="linha">{{ form.obs }}</div>
+
+  <div style="margin-top:30px;display:flex;justify-content:space-around">
+    <div class="assin"><strong>X</strong>______________________________________<br><small>ASSINATURA DO(A) OBREIRO(A)</small></div>
+    <div class="assin"><strong>X</strong>______________________________________<br><small>ASSINATURA DO DIRIGENTE</small></div>
+  </div>
+  <div class="linha sem-borda" style="margin-top:20px">
+    <span class="blank" style="flex:.5"></span><label>,</label><span class="blank" style="width:40px"></span>
+    <label>DE</label><span class="blank" style="flex:.3"></span><label>DE 20</label><span class="blank" style="width:40px"></span>
+  </div>
+  <div class="rodape">CNPJ 43.208.040/0001-36 - AV. DO ESTADO, 5000 - LIBERDADE - SÃO PAULO - CEP 01516-000 - SETOR CREDENCIAIS<br>
+    E-MAIL: CREDENCIAL@IPDA.COM.BR / FONE (11) 3348-0815</div>
+</div>
+
+{# ================= FOLHA 3 (Termo de adesão) ================= #}
+<div class="folha">
+  <div class="header logo-box"><img src="{% static 'obreiros/img/horizontal_portugues.png' %}" alt="Logo"></div>
+  <div class="header">
+    <h2 style="margin:0;font-size:16px;color:#000">TERMO DE ADESÃO AO QUADRO DE MINISTRO DE CONFISSÃO RELIGIOSA DA</h2>
+    <h2 style="margin:0;font-size:18px;color:#000">IGREJA PENTECOSTAL DEUS É AMOR</h2>
+  </div>
+  <div style="margin-top:20px">
+    <div class="linha"><label>NOME:</label><input type="text" data-espelho="id_nome" readonly tabindex="-1"></div>
+    <div class="linha"><label>NACIONALIDADE:</label>{{ form.nacionalidade }}<label>ESTADO CIVIL:</label><input type="text" data-espelho="id_estado_civil" readonly tabindex="-1"></div>
+    <div class="linha"><label>DATA EM QUE PASSOU A CONGREGAR NA IPDA:</label>{{ form.data_congregar }}</div>
+    <div class="linha"><label>EM QUE LOCAL? CIDADE:</label>{{ form.termo_cidade }}<label>ESTADO:</label>{{ form.termo_estado }}</div>
+    <div class="linha"><label>RECEBIMENTO DE PREBENDA:</label>{% include "obreiros/_sn.html" with field=form.termo_prebenda %}
+      <label>DATA DE INÍCIO:</label>{{ form.termo_prebenda_inicio }}</div>
+    <div class="linha sem-borda" style="margin-top:5px">{% include "obreiros/_sn.html" with field=form.termo_cargo multi=1 antes=1 par=1 quebra=4 %}</div>
+    <div class="linha" style="margin-top:10px"><label>RG:</label><input type="text" data-espelho="id_rg" readonly tabindex="-1"><label>CPF:</label><input type="text" data-espelho="id_cpf" readonly tabindex="-1"></div>
+    <div class="linha"><label>ÚLTIMO ENDEREÇO:</label>{{ form.ultimo_endereco }}</div>
+    <div class="linha"><label>ENDEREÇO ATUAL:</label><input type="text" data-espelho="id_endereco" readonly tabindex="-1"><label>Nº</label><input type="text" class="w60" data-espelho="id_numero" readonly tabindex="-1"></div>
+    <div class="linha"><label>CIDADE:</label><input type="text" data-espelho="id_cidade" readonly tabindex="-1"><label>ESTADO:</label><input type="text" class="w60" data-espelho="id_uf" readonly tabindex="-1">
+      <label>PAÍS:</label>{{ form.pais }}<label>TELEFONE:</label><input type="text" data-espelho="id_fone" readonly tabindex="-1"></div>
+  </div>
+  <div class="texto" style="margin-top:20px;font-size:13px;line-height:1.4">
+    <p>Por este instrumento particular, de um lado <strong>IGREJA PENTECOSTAL DEUS É AMOR</strong>, entidade religiosa, sem fins lucrativos, inscrita no CNPJ/MF sob nº 43.208.040/0001-36, sediada na Avenida do Estado, nº 4568, Liberdade, São Paulo/SP, por seu representante legal que esta subscreve, doravante denominada simplesmente IGREJA e, de outro lado, o(a) Senhor(a) acima qualificado(a), doravante denominado(a) simplesmente como Ministro de Confissão Religiosa, ou Ministro de Culto, que em atendimento ao chamado Divino, obedecendo o ordenamento jurídico pátrio, a Bíblia Sagrada, e as disposições Estatutárias da IGREJA PENTECOSTAL DEUS É AMOR - IPDA, acordam o quanto segue:</p>
+    <p>A IGREJA PENTECOSTAL DEUS É AMOR, como outras instituições da mesma natureza, sem fins lucrativos, em conformidade com o entendimento atual de nossos tribunais trabalhistas, tem em seu quadro Ministros de Culto, ou seja, Ministro de Confissões Religiosas, os quais seguem uma hierarquia unicamente religiosa, denominados como: Missionários, Pastores, Ministros de Culto, Presbíteros, Diáconos, Cooperadores(as) e Obreiros(as), que como pregadores do Evangelho, são diretamente ligados a Culto Religioso, não sendo seu ministério confundido com a prestação de serviços, empregado ou profissional liberal.</p>
+    <p><strong>1)</strong> O trabalho voluntário será exercido de forma não remunerada, com finalidades religiosas, e não gerará vínculo empregatício, nem obrigação de natureza trabalhista, previdenciária ou afim, conforme já entendeu o TRT de MG: “O religioso (... pastor, diácono, pregador ou missionário) atua por espírito de seita ou voto, exerce profissão evangélica a serviço da comunidade religiosa a que pertence, estando excluído do ordenamento jurídico-trabalhista, ou seja, não é empregado. Suas atividades transcendem os limites contratuais. (TRT 03ª R. – RO 00190.2004.108.03.00.0 – 2ª T. – Relª Juíza Alice Monteiro de Barros – DJMG 30.06.2004)”.</p>
+    <p>As atividades realizadas pelo Ministro de Culto, Ministro de Confissões religiosas ou Pastor, decorrem dos votos de humildade e de doação feitos quando do seu ingresso voluntário ao ofício religioso e, em face disso, não gera vínculo empregatício.</p>
+    <p><strong>2)</strong> Quanto a eventual prebenda, cita-se o entendimento do TRT/SP: “Os valores recebidos pelo religioso não representam contraprestação pelo serviço religioso desempenhado, pois na atividade religiosa não há a comutatividade inerente ao contrato de emprego, ou seja, no vínculo religioso não há obrigações recíprocas. Correspondem apenas a uma ajuda de custo para a subsistência do religioso, conforme § 13 do art. 22 da Lei nº 8.212/1991.(TRT 02ª R. – Proc. 0002804-31.2012.5.02.0036 – (20140524740) – Rel. Marcelo Freire Gonçalves – DJe 07.07.2014).”</p>
+  </div>
+</div>
+
+{# ================= FOLHA 4 (continuação do termo) ================= #}
+<div class="folha">
+  <div class="texto" style="font-size:14px;line-height:1.4">
+    <p><strong>3)</strong> Os Ministros de Confissões Religiosas são obrigados a contribuírem para a Previdência Social, através de carnê, e apresentarem anualmente suas declarações de Imposto da Renda na Receita Federal. Isto inclui todos os membros da Diretoria da Igreja.</p>
+    <p><strong>4)</strong> Segue transcrição do texto da Lei 8212/91, art. 22, § 13: “Não se considera como remuneração direta ou indireta, para os efeitos desta Lei, os valores despendidos pelas entidades religiosas e instituições de ensino vocacional com ministro de confissão religiosa, membros de instituto de vida consagrada, de congregação ou de ordem religiosa em face do seu mister religioso ou para sua subsistência desde que fornecidos em condições que independam da natureza e da quantidade do trabalho executado.”</p>
+    <p>Conforme lei acima transcrita (§ 13, art. 22, da lei 8212/91), Missionários, Pastores, Ministros de Culto, Presbíteros, Diáconos, Cooperadores(as) e Obreiros(as), caso recebam alguma ajuda de custo (prebenda), a mesma será desvinculada de qualquer natureza de contraprestação do trabalho religioso, ou seja, não se trata de salário, gratificação, bonificação, 13º salário, abono ou qualquer outra denominação que qualifiquem este pagamento como remuneração profissional.</p>
+    <p><strong>5)</strong> O Ministro de Confissão Religiosa que tomar a decisão de se desligar do quadro de Ministros da Igreja Pentecostal Deus é Amor deverá informar a Diretoria, por escrito, os motivos pelos quais o levaram a desligar-se.</p>
+    <p><strong>6)</strong> A Igreja Pentecostal Deus é Amor poderá dispensar de seu quadro de Ministros de Confissões Religiosas, sem prévio aviso, todo aquele que infringir as normas do Regulamento Interno da Igreja.</p>
+    <p><strong>7)</strong> Ministro de Confissão Religiosa, quer seja ele na qualidade de Pastor, Presbítero, Diácono, Cooperador (a) ou obreiro (a), se compromete, mediante assinatura, a preservar sigilo absoluto das informações por ele obtidas em decorrência do exercício de seu ministério religioso na Igreja Pentecostal Deus é Amor.</p>
+    <p><strong>8)</strong> A classificação hierárquica ascendida pelo Ministro de Culto ou Ministro Confissão Religiosa se dará em avaliações apreciadas pela Diretoria, tais como: número de almas ganhas, tempo no ministério da IPDA, não ter infringido as normas do Regulamento Interno da Igreja, etc.</p>
+  </div>
+  <div style="margin-top:30px;font-size:10px">
+    <div class="linha sem-borda"><span class="blank" style="flex:.5"></span><label>,</label><span class="blank" style="width:40px"></span><label>DE</label><span class="blank" style="flex:.3"></span><label>DE 20</label><span class="blank" style="width:40px"></span></div>
+    <p style="font-size:11px;margin-top:15px">Por estarem as partes de acordo, por ser expressão de livre vontade, firmam o presente, na presença de testemunhas.</p>
+    <div style="margin-top:40px"><strong>X</strong>___________________________________________________<br><small style="margin-left:20px">Ministro de Confissão Religiosa (Obreiro (a))</small></div>
+  </div>
+  <div style="margin-top:40px">
+    <div class="linha sem-borda"><span class="blank" style="flex:.5"></span><label>,</label><span class="blank" style="width:40px"></span><label>DE</label><span class="blank" style="flex:.3"></span><label>DE 20</label><span class="blank" style="width:40px"></span></div>
+    <div style="margin-top:40px"><strong>X</strong>___________________________________________________<br><small style="margin-left:20px">Igreja Pentecostal Deus é Amor (Dirigente)</small></div>
+  </div>
+  <div style="margin-top:40px"><strong style="font-size:11px">Testemunhas</strong><br><br>
+    <div style="margin-bottom:15px">1)__________________________________________________</div><br>
+    <div>2)__________________________________________________</div>
+  </div>
+</div>
+
+{# ================= FOLHA 5 (Compromisso religioso) ================= #}
+<div class="folha">
+  <div class="header logo-box"><img src="{% static 'obreiros/img/horizontal_portugues.png' %}" alt="Logo"></div>
+  <div class="header">
+    <h2 style="margin:0;font-size:18px;color:#000">COMPROMISSO DE CUNHO RELIGIOSO E ESPIRITUAL</h2>
+    <h2 style="margin:0;font-size:18px;color:#000">COM A IGREJA PENTECOSTAL DEUS É AMOR,</h2>
+    <p style="margin:0;font-size:11px;font-weight:bold">LOCALIZADA NA AV. DO ESTADO, 4568 - SÃO PAULO - SP - BRASIL</p>
+  </div>
+  <br><br>
+  <div style="margin-top:20px">
+    <div class="linha"><label>Eu,</label><input type="text" data-espelho="id_nome" readonly tabindex="-1"></div>
+    <div class="linha sem-borda" style="margin-top:5px">{% include "obreiros/_sn.html" with field=form.comp_cargo multi=1 antes=1 quebra=4 %}</div>
+    <div class="linha" style="margin-top:10px"><label>Titular da Cédula de Identidade RG:</label><input type="text" data-espelho="id_rg" readonly tabindex="-1"><label>CPF:</label><input type="text" data-espelho="id_cpf" readonly tabindex="-1"></div>
+    <div class="linha"><label>Endereço:</label><input type="text" data-espelho="id_endereco" readonly tabindex="-1"><label>Nº</label><input type="text" class="w60" data-espelho="id_numero" readonly tabindex="-1"></div>
+    <div class="linha"><label>Bairro:</label><input type="text" data-espelho="id_bairro" readonly tabindex="-1"><label>Cidade:</label><input type="text" data-espelho="id_cidade" readonly tabindex="-1"></div>
+    <div class="linha"><label>UF:</label><input type="text" class="w60" data-espelho="id_uf" readonly tabindex="-1"><label>, assumo um compromisso com a congregação da Igreja Pentecostal Deus é Amor</label></div>
+    <div class="linha"><label>a qual sou membro, situada na Rua (Av.):</label>{{ form.comp_rua }}</div>
+    <div class="linha"><label>nº</label>{{ form.comp_numero }}<label>, Bairro:</label>{{ form.comp_bairro }}</div>
+    <div class="linha"><label>Cidade:</label>{{ form.comp_cidade }}<label>, Antiga Sede Central:</label>{{ form.comp_antiga_sede }}</div>
+  </div>
+  <br><br>
+  <div class="texto" style="margin-top:20px;font-size:14px">
+    <p>DECLARO que li, compreendi e concordo com o inteiro teor da presente declaração e que me comprometo com todos seus termos, prometendo cumprir com zelo, respeito, ética e compromisso cristão as responsabilidades inerentes a minha função por todo o período que eu estiver incumbido destas responsabilidades, nos termos que seguem:</p>
+    <p><strong>1º</strong> - Tenho plena consciência de que a função incumbida a mim não tem caráter permanente, e que eu posso ser destituído, a qualquer momento, por discricionariedade desta Instituição desde que tal seja até consubstanciado através de documento assinado por 04 (quatro) diretores da Igreja Pentecostal Deus é Amor;</p>
+    <p><strong>2º</strong> - Tenho absoluta consciência, sendo assim, reconheço prometo respeito, lealdade e obediência a Doutrina, Normas e Regulamentos da IPDA (Igreja Pentecostal Deus é Amor), inclusive das determinações em Circulares das quais prometo observação e cumprimento;</p>
+    <p><strong>3º</strong> - Tenho plena e absoluta consciência de que a Função a mim incumbida é de serviço espiritual, e não pode ser confundida em nenhum momento com função administrativa. Declaro meu reconhecimento que somente a Diretoria, regularmente empossada e nos termos da Ata e Estatuto próprios, é quem tem poderes para dirigir administrativamente os atos no local onde estou incumbido de exercer minha função;</p>
+  </div>
+  <div class="rodape-faixa">IGREJA PENTECOSTAL DEUS É AMOR - SEDE MUNDIAL: AV. DO ESTADO, 4568 - LIBERDADE - SÃO PAULO - SP - CEP: 01516-000</div>
+</div>
+
+{# ================= FOLHA 6 ================= #}
+<div class="folha">
+  <div class="header logo-box"><img src="{% static 'obreiros/img/horizontal_portugues.png' %}" alt="Logo"></div>
+  <br>
+  <div class="texto" style="font-size:11px">
+    <p><strong>4º</strong> - Declaro que na eventualidade de minha destituição ou substituição de minha função, independente do motivo e de concordância com o item 10, “eu entregarei meu cargo imediatamente” ao substituto indicado, dando-lhe livre acesso às instalações, chaves, bens e documentos sob minha guarda e responsabilidade;</p>
+    <p><strong>5º</strong> - Declaro ter plena consciência de que é vedado a minha pessoa, na função ora empossada, assinar rescisão ou renovação de contrato de locação, programas de radiodifusão ou qualquer outro contrato de responsabilidade da IPDA, declarando ainda ser conhecedor de que tal incumbência é exclusiva da Diretoria, constituída nos moldes da Ata e Estatuto Social;</p>
+    <p><strong>6º</strong> - Declaro que a função incumbida a mim não me dá o direito a retenção ou posse de nenhum bem, seja material ou imaterial da IPDA, sendo certo que tal patrimônio não pode ser expropriação em nenhuma hipótese, tendo absoluta consciência de que não sou possuidor nem titular de nenhum bem que compõe o patrimônio da Congregação ou Local onde fui instituído em minha função;</p>
+    <p><strong>7º</strong> - Assumo o compromisso de respeitar os Símbolos e a Doutrina da IPDA, e declaro que não posso retirar placas de qualquer meio de identificação da IPDA em seus imóveis, sejam próprios ou alugados, sem autorização prévia da Diretoria ou por Ordem Judicial;</p>
+    <p><strong>8º</strong> - Declaro que tomei ciência dos termos da Ata e Estatutos da Igreja Pentecostal Deus é Amor vigentes no momento de minha nomeação;</p>
+    <div class="linha sem-borda" style="margin:10px 0"><label><strong>9ª</strong> - Eu</label><input type="text" style="border-bottom:1px solid #000" data-espelho="id_nome" readonly tabindex="-1"><label>, declaro plena ciência e conhecimento das diretrizes bíblicas,</label></div>
+    <p>morais, costumeiras, regulamento interno e circulares da IPDA acerca da conduta cristã que por mim deverá ser guardada e respeitada, sendo que, qualquer inobservância aos parâmetros supra estabelecidos enseja o cancelamento de qualquer auxilio, ajuda ou suporte, de forma imediata, da diretoria IPDA.</p>
+    <p>Declaro ser sabedor de que perturbar cultos religiosos, apropriar-se de bens da IPDA, agir com excesso de mandato e fazer uso indevido da imagem desta Instituição Religiosa, além de constituir ilícito civil, também pode configurar crime pelo que prometo cumprir meu mandato com lealdade, zelo e compromisso cristão, pelo que assino o presente termo na presença de 02 (duas) testemunhas.</p>
+  </div>
+  <div style="margin-top:30px">
+    <div class="linha sem-borda" style="justify-content:flex-start"><label>São Paulo,</label><span class="blank" style="width:50px"></span><label>de</label><span class="blank" style="width:150px"></span><label>DE 20</label><span class="blank" style="width:40px"></span></div>
+    <div class="assin" style="margin-top:50px;font-size:12px">___________________________________________________<br><small>Assinatura do Declarante</small></div>
+    <div style="margin-top:40px;display:flex;justify-content:space-between">
+      {% for i in "12" %}
+      <div style="width:45%">_________________________________________<br><small>Testemunha</small><br><br>
+        <div class="linha sem-borda" style="margin-top:20px"><label>Nome:</label><span class="blank" style="flex:1"></span></div>
+        <div class="linha sem-borda" style="margin-top:20px"><label>Documento:</label><span class="blank" style="flex:1"></span></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="rodape-faixa" style="margin-top:60px;font-size:8px">IGREJA PENTECOSTAL DEUS É AMOR - SEDE MUNDIAL: AV. DO ESTADO, 4568 - LIBERDADE - SÃO PAULO - SP - CEP: 01516-000</div>
+</div>
+</form>
+
+<script>
+// Campos "espelho": repetem o valor digitado na ficha (nome, RG, CPF, endereço...) nas outras folhas.
+document.querySelectorAll('[data-espelho]').forEach(function (el) {
+  var src = document.getElementById(el.dataset.espelho);
+  if (!src) return;
+  var sync = function () { el.value = src.value; };
+  src.addEventListener('input', sync);
+  sync();
+});
+</script>
+</body>
+</html>

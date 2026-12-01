@@ -1,0 +1,47 @@
+@page { size: A4; margin: 0; }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background: #555; font-family: Arial, sans-serif; margin: 0; }
+.folha { width: 210mm; min-height: 297mm; padding: 15mm; margin: 5mm auto; background: #fff;
+  border: 8px solid #FFD700; box-sizing: border-box; page-break-after: always; position: relative; }
+.header { text-align: center; color: #000080; }
+.logo-box { margin-left: 18mm; min-height: 3cm; display: flex; flex-direction: column; align-items: center; }
+.logo-box img { width: 410px; height: 210px; margin-top: -60px; margin-bottom: -40px; }
+.foto-box { width: 3cm; height: 4cm; border: 2px solid #000080; position: absolute; top: 10mm; left: 15mm;
+  text-align: center; font-size: 10px; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+.foto-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.foto-box input { width: 70px; font-size: 8px; margin-top: 5px; }
+.secao { background: #fff; color: #000080; font-weight: bold; text-align: center; padding: 3px; margin: 10px 0;
+  font-size: 12px; border: 5px solid #FFD700; }
+.linha { display: flex; gap: 5px; margin-bottom: 8px; border-bottom: 1px dotted #000; align-items: baseline; }
+.linha label { font-size: 10px; font-weight: bold; color: #000080; white-space: nowrap; }
+.linha input[type=text], .linha input[type=email], .linha textarea {
+  border: none; outline: none; flex: 1; min-width: 0; font-size: 12px; background: transparent; font-family: inherit; }
+.linha textarea { resize: none; line-height: 22px;
+  background: repeating-linear-gradient(transparent, transparent 21px, #999 21px, #999 22px); }
+.sn { font-size: 10px; color: #000080; margin: 0 10px; font-weight: bold; }
+.sn .op { white-space: nowrap; margin-right: 12px; }
+.sn.multi { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0 4px; font-size: 9px; }
+.sn.multi .br { flex-basis: 100%; height: 0; }
+input[type=radio] { appearance: none; -webkit-appearance: none; width: 12px; height: 12px; margin: 0 2px;
+  border: 1px solid #000080; vertical-align: middle; background: #fff; }
+input[type=radio]:checked { background: #000080; box-shadow: inset 0 0 0 2px #fff; }
+.w10 { max-width: 12px; text-align: center; } .w30 { max-width: 30px; } .w40 { max-width: 40px; }
+.w60 { max-width: 60px; } .w80 { max-width: 80px; } .w100 { max-width: 100px; }
+.texto { font-size: 12px; text-align: justify; line-height: 1.5; }
+.sem-borda { border: none; }
+.blank { display: inline-block; border-bottom: 1px solid #000; min-width: 40px; }
+.assin { text-align: center; font-size: 10px; }
+.rodape { text-align: center; font-size: 8px; font-weight: bold; margin-top: 20px; }
+.rodape-faixa { margin-top: 30px; border-top: 6px solid #000; padding-top: 5px; text-align: center;
+  font-size: 9px; font-weight: bold; }
+.espelho { color: #000; }
+.barra { position: fixed; top: 10px; right: 10px; display: flex; gap: 6px; z-index: 10; }
+.barra button, .barra a { padding: 12px 16px; cursor: pointer; background: #fff; border: 1px solid #333;
+  font: 13px Arial; text-decoration: none; color: #000; border-radius: 4px; }
+.msg { background: #dff0d8; padding: 8px 14px; margin: 10px auto; width: 210mm; box-sizing: border-box; font: 13px Arial; }
+.erros { background: #f8d7da; padding: 8px 14px; margin: 10px auto; width: 210mm; box-sizing: border-box; font: 13px Arial; }
+@media print {
+  body { background: none; }
+  .folha { margin: 0 !important; width: 210mm !important; height: 297mm !important; }
+  .no-print { display: none !important; }
+}

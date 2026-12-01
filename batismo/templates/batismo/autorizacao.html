@@ -1,0 +1,56 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>AUTORIZAÇÃO PARA O BATISMO NAS ÁGUAS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'batismo/autorizacao.css' %}">
+</head>
+<body>
+<form method="post" autocomplete="off">
+{% csrf_token %}
+<div class="barra no-print">
+  <a href="{% url 'batismo:lista' %}">VOLTAR</a>
+  <button type="submit">SALVAR</button>
+  <button type="button" onclick="window.print()">IMPRIMIR</button>
+</div>
+{% for m in messages %}<div class="msg no-print">{{ m }}</div>{% endfor %}
+{% if form.errors %}<div class="erros no-print">Corrija os campos: {{ form.errors }}</div>{% endif %}
+
+<div class="folha">
+  <div class="topo">
+    <img class="logo" src="{% static 'batismo/img/logo_batismo.png' %}" alt="Igreja Pentecostal Deus é Amor">
+    <div class="titulo">AUTORIZAÇÃO PARA<br>O BATISMO NAS ÁGUAS</div>
+    <div class="regiao"><label>REGIÃO:</label>{{ form.regiao }}</div>
+  </div>
+
+  <div class="moldura">
+    <div class="linha"><div class="cel"><label>Nome completo sem abreviação:</label>{{ form.nome }}</div></div>
+    <div class="linha">
+      <div class="cel"><label>Estado Civil:</label>{{ form.estado_civil }}</div>
+      <div class="cel curta nasc"><label>Data de nascimento:</label>{{ form.data_nasc }}</div>
+    </div>
+    <div class="linha">
+      <div class="cel"><label>Nome da igreja que está batizando:</label>{{ form.igreja_nome }}</div>
+      <div class="cel curta"><label>Cód. TOTVS:</label>{{ form.igreja_totvs }}</div>
+    </div>
+    <div class="linha"><div class="cel"><label>Endereço da igreja que está batizando:</label>{{ form.igreja_endereco }}</div></div>
+    <div class="linha">
+      <div class="cel"><label>Nome da Estadual ou Setorial responsável pelo Batismo:</label>{{ form.estadual_nome }}</div>
+      <div class="cel curta"><label>Cód. TOTVS:</label>{{ form.estadual_totvs }}</div>
+    </div>
+
+    <div class="preparado vermelho">ESTE(A) IRMÃO(Ã) ESTÁ PREPARADO(A) PARA SER BATIZADO(A)</div>
+    <div class="linha-v vermelho"><span>NA CIDADE DE</span>{{ form.cidade }}</div>
+    <div class="linha-v vermelho"><span>NO ESTADO</span>{{ form.estado }}<span class="dia-l">DIA:</span>{{ form.dia_batismo }}</div>
+
+    <div class="linha"><div class="cel"><label>Nome completo e telefone do Dirigente da igreja Estadual ou Setorial responsável pelo batismo:</label>{{ form.dirigente_estadual }}</div></div>
+    <div class="linha"><div class="cel"><label>Nome completo e telefone do Dirigente da igreja que está batizando:</label>{{ form.dirigente_igreja }}</div></div>
+  </div>
+
+  <div class="rodape">Favor colocar no verso o carimbo da igreja Estadual e o carimbo da igreja que está <u>batizando</u></div>
+</div>
+</form>
+</body>
+</html>

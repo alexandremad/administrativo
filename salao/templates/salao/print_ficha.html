@@ -1,0 +1,45 @@
+{% extends "salao/print_base.html" %}{% load salao_extras %}
+{% block paginas %}
+<div class="page">
+<table class="form">
+  <colgroup><col style="width:50%"><col style="width:50%"></colgroup>
+  <tr><td colspan="2"><span class="rot">Nome:</span> <span class="val">{{ o.nome }}</span></td></tr>
+  <tr><td><span class="rot">Endereço:</span> <span class="val">{{ o.endereco }}</span></td><td><span class="rot">n°:</span> <span class="val">{{ o.numero }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Bairro:</span> <span class="val">{{ o.bairro }}</span></td></tr>
+  <tr><td><span class="rot">Cidade:</span> <span class="val">{{ o.cidade }}</span></td><td><span class="rot">UF:</span> <span class="val">{{ o.uf }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">RG:</span> <span class="val">{{ o.rg }}</span></td></tr>
+  <tr><td><span class="rot">CPF:</span> <span class="val">{{ o.cpf }}</span></td><td><span class="rot">Data de nascimento:</span> <span class="val">{{ o.data_nascimento|data_br }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Estado Civil:</span> <span class="val">{{ o.estado_civil }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Contatos:</span> <span class="val">{{ o.contatos }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">E-mail:</span> <span class="val">{{ o.email }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Banco:</span> <span class="val">{{ o.banco }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Conta Corrente</span> {{ o.tipo_conta|igual:"corrente" }} <span class="rot">Conta Poupança</span> {{ o.tipo_conta|igual:"poupanca" }}
+     &nbsp; <span class="rot">N°:</span> <span class="val">{{ o.conta_numero }}</span> &nbsp; <span class="rot">Agência:</span> <span class="val">{{ o.agencia }}</span> &nbsp; <span class="rot">Operação:</span> <span class="val">{{ o.operacao }}</span></td></tr>
+  <tr><td colspan="2" style="border-top:2.5px solid #000"><span class="rot">Nome:</span> <span class="val">{{ o.imovel_nome }}</span></td></tr>
+  <tr><td><span class="rot">Endereço:</span> <span class="val">{{ o.imovel_endereco }}</span></td><td><span class="rot">n°:</span> <span class="val">{{ o.imovel_numero }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Bairro:</span> <span class="val">{{ o.imovel_bairro }}</span></td></tr>
+  <tr><td><span class="rot">Cidade:</span> <span class="val">{{ o.imovel_cidade }}</span></td><td><span class="rot">UF:</span> <span class="val">{{ o.imovel_uf }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Total de Meses:</span> <span class="val">{{ o.total_meses }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Inicio:</span> <span class="val">{{ o.inicio|data_br }}</span> &nbsp;&nbsp; <span class="rot">Fim:</span> <span class="val">{{ o.fim|data_br }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Valor do aluguel: R$</span> <span class="val">{{ o.valor_aluguel|dinheiro }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Forma de pagamento: vencido</span> {{ o.forma_pagamento|igual:"vencido" }} <span class="rot">adiantado</span> {{ o.forma_pagamento|igual:"adiantado" }}</td></tr>
+  <tr><td colspan="2"><span class="rot">Tamanho do imóvel em m²:</span> <span class="val">{{ o.tamanho_m2 }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Nº de banheiros:</span> <span class="val">{{ o.qtd_banheiros }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Nº de salas:</span> <span class="val">{{ o.qtd_salas }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Estacionamento: sim</span> {{ o.estacionamento|igual:"sim" }} <span class="rot">não</span> {{ o.estacionamento|igual:"nao" }} <span class="rot">– Nº de vagas:</span> <span class="val">{{ o.vagas }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Fiador</span> {{ o.garantia_fiador|marca }}</td></tr>
+  <tr><td colspan="2"><span class="rot">Nome:</span> <span class="val">{{ o.fiador_nome }}</span></td></tr>
+  <tr><td><span class="rot">RG:</span> <span class="val">{{ o.fiador_rg }}</span></td><td><span class="rot">CPF:</span> <span class="val">{{ o.fiador_cpf }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Depósito Caução</span> {{ o.garantia_caucao|marca }} <span class="rot">– Quantos?</span> <span class="val">{{ o.caucao_quantos }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Nenhuma</span> {{ o.garantia_nenhuma|marca }}</td></tr>
+  <tr><td colspan="2"><span class="rot">Distância do salão atual:</span> <span class="val">{{ o.distancia_salao_atual }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Quem pagará o IPTU?:</span> <span class="val">{{ o.quem_paga_iptu }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Há ventilação no imóvel?:</span> <span class="val">{{ o.ventilacao }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Localização boa ou ruim?:</span> <span class="val">{{ o.localizacao }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Área comercial ou residencial?:</span> <span class="val">{{ o.area }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Imóvel conservado?:</span> <span class="val">{{ o.conservado }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Normas do corpo de bombeiro: Rampa</span> {{ o.bombeiro_rampa|marca }} <span class="rot">Banheiro para deficientes</span> {{ o.bombeiro_banheiro_def|marca }} <span class="rot">Extintores</span> {{ o.bombeiro_extintores|marca }} <span class="rot">Outros:</span> <span class="val">{{ o.bombeiro_outros }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Documentos do imóvel: Planta aprovada</span> {{ o.doc_planta|marca }} <span class="rot">HABITE-SE</span> {{ o.doc_habitese|marca }} <span class="rot">Escritura</span> {{ o.doc_escritura|marca }} <span class="rot">AVCB</span> {{ o.doc_avcb|marca }}</td></tr>
+</table>
+</div>
+{% endblock %}

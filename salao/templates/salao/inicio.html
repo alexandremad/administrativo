@@ -1,0 +1,15 @@
+{% extends "salao/base.html" %}
+{% block conteudo %}
+<h1>Mudança de Salão</h1>
+<div class="grid">
+{% for slug, titulo, total, recentes in blocos %}
+  <div class="card">
+    <h2 style="margin-top:0">{{ titulo }}</h2>
+    <p>{{ total }} registro{{ total|pluralize }}</p>
+    <a class="btn" href="{% url 'salao:novo' slug %}">+ Novo</a>
+    <a class="btn sec" href="{% url 'salao:lista' slug %}">Ver todos</a>
+    <ul>{% for r in recentes %}<li><a href="{% url 'salao:editar' slug r.pk %}">{{ r }}</a></li>{% endfor %}</ul>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% load static %}<!doctype html>
+<html lang="pt-br"><head><meta charset="utf-8"><title>{% block titulo %}Impressão{% endblock %}</title>
+{% include "salao/print_css.html" %}{% block extra_head %}{% endblock %}</head>
+<body>
+<div class="toolbar">
+  <button onclick="window.print()">🖨 Imprimir / Salvar PDF</button>
+  <a href="{% url 'salao:editar' slug o.pk %}">✏ Editar</a>
+  <a href="{% url 'salao:lista' slug %}">← Voltar</a>
+</div>
+{% block paginas %}{% endblock %}
+</body></html>

@@ -1,0 +1,73 @@
+{% extends "salao/print_base.html" %}{% load salao_extras %}
+{% block paginas %}
+<!-- PÁGINA 1: Procedimento -->
+<div class="page">
+  <div class="cabecalho">
+    <div class="logo">IGREJA PENTECOSTAL<br>DEUS É AMOR<br>(logotipo)</div>
+    <h1>PROCEDIMENTO PARA SOLICITAR<br>MUDANÇA DE SALÃO</h1>
+  </div>
+  <p class="aviso">Para solicitar mudança de salão, por favor, seguir o procedimento abaixo.<br>
+  Vale ressaltar que se não forem encaminhadas as informações requeridas, a solicitação ficará impossibilitada de ser encaminhada a análise e resolução da Diretoria.</p>
+  <p class="titulo-sec" style="text-decoration:underline;font-family:'Times New Roman',serif">ANEXAR JUNTO A SOLICITAÇÃO:</p>
+  <ul class="checklist">
+    {% for ok, texto in anexos %}<li>{% if ok %}☑{% else %}☐{% endif %} {{ texto }}</li>{% endfor %}
+  </ul>
+  <div class="contato">Para maiores informações entre em contato:<br>E-mail: contratos.pautas@ipda.com.br<br>Telefones: (11) 3348-0801</div>
+  <div class="rodape">Sede Mundial – Avenida do Estado, 5.000 – São Paulo/SP CEP: 01516-000 PABX: (11) 3348-0801</div>
+</div>
+
+<!-- PÁGINA 2: Formulário -->
+<div class="page">
+<table class="form">
+  <colgroup><col style="width:68%"><col style="width:32%"></colgroup>
+  <tr><td colspan="2"><span class="rot">ESTA IGREJA É:</span><br><span class="rot">Estadual</span> {{ o.tipo_igreja|igual:"estadual" }} <span class="rot">Setorial</span> {{ o.tipo_igreja|igual:"setorial" }} <span class="rot">Central</span> {{ o.tipo_igreja|igual:"central" }}<br><span class="rot">Regional</span> {{ o.tipo_igreja|igual:"regional" }} <span class="rot">Local</span> {{ o.tipo_igreja|igual:"local" }} <span class="rot">Casa de Oração</span> {{ o.tipo_igreja|igual:"casa_oracao" }}</td></tr>
+  <tr><td><span class="rot">Solicitante:</span> <span class="val">{{ o.solicitante }}</span></td><td><span class="rot">Função:</span> <span class="val">{{ o.funcao }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Telefones:</span> <span class="val">{{ o.telefones }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">E-mail:</span> <span class="val">{{ o.email }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Pertence a Sucursal de:</span> <span class="val">{{ o.pertence_sucursal }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Pertence a Setorial de:</span> <span class="val">{{ o.pertence_setorial }}</span></td></tr>
+  <tr><th colspan="2">SOLICITAÇÃO DE MUDANÇA DE SALÃO</th></tr>
+  <tr><th colspan="2" style="border-top:1px solid #000">SALÃO ATUAL</th></tr>
+  <tr><td colspan="2"><span class="rot">Quanto tempo a IPDA está neste imóvel:</span> <span class="val">{{ o.tempo_no_imovel }}</span></td></tr>
+  <tr><td><span class="rot">Cidade:</span> <span class="val">{{ o.cidade }}</span></td><td><span class="rot">UF:</span> <span class="val">{{ o.uf }}</span></td></tr>
+  <tr><td><span class="rot">Rua:</span> <span class="val">{{ o.rua }}</span></td><td><span class="rot">Nº</span> <span class="val">{{ o.numero }}</span></td></tr>
+  <tr><td><span class="rot">Bairro:</span> <span class="val">{{ o.bairro }}</span></td><td><span class="rot">CEP:</span> <span class="val">{{ o.cep }}</span></td></tr>
+  <tr><th colspan="2">MOTIVO DA MUDANÇA</th></tr>
+  <tr><td colspan="2" class="multi val" style="height:46mm">{{ o.motivo }}</td></tr>
+  <tr><th colspan="2">DADOS GERAIS</th></tr>
+  <tr><td colspan="2"><span class="rot">Quantidade de membros:</span> <span class="val">{{ o.qtd_membros }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Valor do aluguel do salão atual:</span> <span class="val">{{ o.valor_aluguel_atual }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Tamanho do salão em M²:</span> <span class="val">{{ o.tamanho_m2 }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Quantos Banheiros:</span> <span class="val">{{ o.qtd_banheiros }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Quantas salas:</span> <span class="val">{{ o.qtd_salas }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Reclamação de vizinhos:</span> <span class="val">{{ o.reclamacao_vizinhos }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Imóvel conservado:</span> <span class="val">{{ o.imovel_conservado }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Normas do corpo de bombeiro:</span> <span class="val">{{ o.normas_bombeiro }}</span></td></tr>
+  <tr><td colspan="2"><span class="rot">Localização boa ou ruim:</span> <span class="val">{{ o.localizacao }}</span></td></tr>
+  <tr><td colspan="2" class="multi" style="height:16mm"><span class="rot">Endereço <b>COMPLETO</b> da IPDA mais próxima:</span> <span class="val">{{ o.endereco_ipda_proxima }}</span></td></tr>
+</table>
+</div>
+
+<!-- PÁGINA 3 -->
+<div class="page">
+<table class="form">
+  <colgroup><col style="width:100%"></colgroup>
+  <tr><th>EM CASO DA ENTREGA DO IMÓVEL</th></tr>
+  <tr><td><span class="rot">Precisará fazer a pintura do salão?</span> <span class="val">{{ o.precisa_pintura }}</span></td></tr>
+  <tr><td><span class="rot">Como estão as fechaduras das portas?</span> <span class="val">{{ o.fechaduras }}</span></td></tr>
+  <tr><td><span class="rot">Como estão os itens dos banheiros?</span> <span class="val">{{ o.itens_banheiros }}</span></td></tr>
+  <tr><td><span class="rot">Como estão os vidros das janelas ou vitrôs?</span> <span class="val">{{ o.vidros }}</span></td></tr>
+  <tr><td><span class="rot">Como estão os azulejos e pisos do salão?</span> <span class="val">{{ o.azulejos_pisos }}</span></td></tr>
+  <tr><td><span class="rot">O altar é de madeira ou de alvenaria?</span> <span class="val">{{ o.altar_material }}</span></td></tr>
+  <tr><td><span class="rot">A livraria é de madeira ou alvenaria?</span> <span class="val">{{ o.livraria_material }}</span></td></tr>
+  <tr><td class="multi" style="height:30mm"><span class="rot">No geral, o que será necessário reparar no imóvel para entregar ao proprietário?</span><br><span class="val">{{ o.reparos_necessarios }}</span></td></tr>
+</table>
+<p class="titulo-sec">REPAROS E REFORMAS PARA ENTREGAR O IMÓVEL:</p>
+<table class="form">
+  <tr><td class="multi" style="height:30mm"><span class="rot">Estimativa de gastos para entrega do salão (ex.: retirada de altar; ventiladores; livrarias etc.):</span><br><span class="val">{{ o.estimativa_gastos }}</span></td></tr>
+  <tr><td class="multi" style="height:30mm"><span class="rot">Houve alguma alteração no imóvel (Ex.: instalação de cômodos (alvenaria); quebra de paredes etc.)?</span><br><span class="val">{{ o.alteracao_imovel }}</span></td></tr>
+</table>
+<p class="titulo-sec">OUTRAS OBSERVAÇÕES:</p>
+<table class="form"><tr><td class="multi val" style="height:45mm">{{ o.outras_observacoes }}</td></tr></table>
+</div>
+{% endblock %}

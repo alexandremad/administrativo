@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-br"><head><meta charset="UTF-8"><title>Autorizações de Batismo</title>
+<style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 15px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}
+.btn{padding:8px 14px;background:#F7941D;color:#000;text-decoration:none;border:0;border-radius:4px;cursor:pointer;font-weight:bold}
+.msg{background:#dff0d8;padding:8px 14px;margin-bottom:10px}</style></head><body>
+<h1>Autorizações para o Batismo nas Águas</h1>
+{% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}
+<form method="get"><input name="q" value="{{ q }}" placeholder="Buscar por nome"> <button>Buscar</button>
+<a class="btn" href="{% url 'batismo:nova' %}">+ Nova autorização</a>
+<a class="btn" href="{% url 'home' %}">Início</a></form><br>
+<table><tr><th>Nome</th><th>Igreja que batiza</th><th>Cidade/Estado</th><th>Dia</th><th></th></tr>
+{% for o in itens %}<tr><td><a href="{% url 'batismo:editar' o.pk %}">{{ o }}</a></td>
+<td>{{ o.igreja_nome }}</td><td>{{ o.cidade }}/{{ o.estado }}</td><td>{{ o.dia_batismo|date:"d/m/Y" }}</td>
+<td><form method="post" action="{% url 'batismo:excluir' o.pk %}" onsubmit="return confirm('Excluir?')">{% csrf_token %}<button>Excluir</button></form></td></tr>
+{% empty %}<tr><td colspan="5">Nenhuma autorização cadastrada.</td></tr>{% endfor %}</table>
+</body></html>

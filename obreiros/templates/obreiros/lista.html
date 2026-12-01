@@ -1,0 +1,17 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br"><head><meta charset="UTF-8"><title>Obreiros(as)</title>
+<style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 15px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}
+.btn{padding:8px 14px;background:#000080;color:#fff;text-decoration:none;border:0;border-radius:4px;cursor:pointer}
+.msg{background:#dff0d8;padding:8px 14px;margin-bottom:10px}</style></head><body>
+<h1>Fichas de Obreiros(as)</h1>
+{% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}
+<form method="get"><input name="q" value="{{ q }}" placeholder="Buscar por nome"> <button>Buscar</button>
+<a class="btn" href="{% url 'obreiros:novo' %}">+ Nova ficha</a>
+<a class="btn" href="{% url 'home' %}">Início</a></form><br>
+<table><tr><th>Nome</th><th>Cidade/UF</th><th>Função</th><th></th></tr>
+{% for o in obreiros %}<tr><td><a href="{% url 'obreiros:editar' o.pk %}">{{ o }}</a></td>
+<td>{{ o.cidade }}/{{ o.uf }}</td><td>{{ o.get_funcao_display }}</td>
+<td><form method="post" action="{% url 'obreiros:excluir' o.pk %}" onsubmit="return confirm('Excluir esta ficha?')">{% csrf_token %}<button>Excluir</button></form></td></tr>
+{% empty %}<tr><td colspan="4">Nenhuma ficha cadastrada.</td></tr>{% endfor %}</table>
+</body></html>

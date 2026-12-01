@@ -1,0 +1,19 @@
+{% load static %}<!doctype html>
+<html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}Mudança de Salão – IPDA{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'salao/app.css' %}"></head>
+<body>
+<header class="top">
+  <a href="{% url 'home' %}">← Administrativo</a>
+  <a class="brand" href="{% url 'salao:inicio' %}">IPDA · Mudança de Salão</a>
+  <a href="{% url 'salao:lista' 'solicitacoes' %}">Solicitações</a>
+  <a href="{% url 'salao:lista' 'declaracoes' %}">Declarações</a>
+  <a href="{% url 'salao:lista' 'fichas' %}">Ficha do salão pretendido</a>
+  <a href="{% url 'salao:lista' 'contratos' %}">Contratos</a>
+  <a class="btn" href="{% url 'home' %}">Início</a>
+  <a href="{% url 'admin:index' %}">Admin</a>
+</header>
+<main>
+{% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}
+{% block conteudo %}{% endblock %}
+</main></body></html>

@@ -1,0 +1,48 @@
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background: #555; margin: 0; font-family: "Montserrat", Arial, sans-serif; color: #000; }
+.folha { width: 210mm; min-height: 297mm; margin: 5mm auto; padding: 14mm 15mm; background: #fff; }
+
+/* faixa laranja do topo */
+.topo { background: #F7941D; display: flex; align-items: center; gap: 4mm; padding: 3mm 3mm 3mm 3.5mm; height: 25mm; }
+.topo .logo { height: 19mm; width: auto; }
+.topo .titulo { font-weight: 800; font-size: 12.5pt; line-height: 1.2; color: #1d1d1b; flex: 0 0 auto; }
+.topo .regiao { background: #fff; flex: 1; height: 15mm; margin-left: 4mm; display: flex; align-items: center; padding: 0 4mm; gap: 3mm; }
+.topo .regiao label { font-weight: 800; font-size: 13pt; color: #4d4d4d; }
+.topo .regiao input { flex: 1; min-width: 0; font: 600 12pt "Montserrat", Arial, sans-serif; }
+
+/* moldura e quadro */
+.moldura { border: 1px solid #9a9a9a; margin-top: 4mm; padding: 2.2mm; }
+.linha { display: flex; }
+.cel { border: 1px solid #000; margin: 0 -1px -1px 0; padding: 1.6mm 2.2mm; flex: 1; min-height: 20mm;
+       display: flex; flex-direction: column; }
+.cel.curta { flex: 0 0 29%; }
+.cel label { font-weight: 600; font-size: 9.5pt; margin-bottom: 1mm; }
+.cel input, .cel textarea { border: 0; outline: 0; background: transparent; width: 100%; flex: 1;
+       font: 500 11pt "Montserrat", Arial, sans-serif; }
+.cel.nasc label { text-align: right; padding-right: 2mm; }
+.cel.nasc input { flex: 0; text-align: center; border-bottom: 1px solid #000; width: 70%; align-self: center; margin-top: auto; }
+
+/* trecho em vermelho */
+.vermelho { color: #e30613; font-weight: 800; }
+.preparado { text-align: center; font-size: 10.5pt; margin: 6mm 0 4mm; }
+.linha-v { display: flex; align-items: baseline; gap: 3mm; margin: 0 4mm 4.5mm; font-size: 10.5pt; }
+.linha-v input { border: 0; outline: 0; border-bottom: 1px solid #e30613; flex: 1; min-width: 0;
+       background: transparent; font: 500 11pt "Montserrat", Arial, sans-serif; padding: 0 2mm; }
+.linha-v input.dia { flex: 0 0 34mm; text-align: center; }
+.linha-v .dia-l { margin-left: 4mm; }
+
+.rodape { text-align: center; font-weight: 700; font-size: 9.5pt; margin-top: 5mm; }
+
+/* tela apenas */
+.barra { position: fixed; top: 10px; right: 10px; display: flex; gap: 6px; z-index: 10; }
+.barra button, .barra a { padding: 12px 16px; cursor: pointer; background: #fff; border: 1px solid #333;
+       font: 13px Arial; text-decoration: none; color: #000; border-radius: 4px; }
+.msg, .erros { margin: 10px auto; width: 210mm; padding: 8px 14px; font: 13px Arial; }
+.msg { background: #dff0d8; } .erros { background: #f8d7da; }
+@media print {
+  body { background: none; }
+  .folha { margin: 0; width: 210mm; height: 297mm; min-height: 0; overflow: hidden; }
+  .no-print { display: none !important; }
+  input::placeholder { color: transparent; }
+}

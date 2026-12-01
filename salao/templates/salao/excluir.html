@@ -1,0 +1,7 @@
+{% extends "salao/base.html" %}
+{% block conteudo %}
+<h1>Excluir</h1>
+<div class="card"><p>Confirma a exclusão de <strong>{{ obj }}</strong>?</p>
+<form method="post">{% csrf_token %}<button class="btn warn">Sim, excluir</button>
+<a class="btn sec" href="{% url 'salao:lista' slug %}">Cancelar</a></form></div>
+{% endblock %}

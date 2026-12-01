@@ -1,0 +1,26 @@
+{% extends "salao/base.html" %}
+{% block conteudo %}
+<h1>{% if obj %}Editar{% else %}Novo{% endif %} – {{ titulo }}</h1>
+<form method="post">{% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for titulo_sec, campos in secoes %}
+  <fieldset><legend>{{ titulo_sec }}</legend>
+    <div class="campos">
+    {% for f in campos %}
+      <div class="campo {% if f.field.widget.input_type == 'checkbox' %}check{% endif %}{% if f.field.widget.input_type == 'textarea' or f.name == 'texto_perfeito' %} largo{% endif %}">
+        {% if f.field.widget.input_type == 'checkbox' %}{{ f }} {{ f.label_tag }}{% else %}{{ f.label_tag }}{{ f }}{% endif %}
+        {{ f.errors }}
+      </div>
+    {% endfor %}
+    </div>
+  </fieldset>
+  {% endfor %}
+  <div class="acoes">
+    <button class="btn ok" name="salvar">Salvar</button>
+    <button class="btn" name="salvar_continuar">Salvar e continuar editando</button>
+    <button class="btn sec" name="salvar_imprimir">Salvar e imprimir</button>
+    <a class="btn warn" href="{% url 'salao:lista' slug %}">Cancelar</a>
+    <a class="btn" href="{% url 'home' %}">Início</a>
+  </div>
+</form>
+{% endblock %}

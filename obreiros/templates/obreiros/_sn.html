@@ -1,0 +1,1 @@
+<span class="sn{% if multi %} multi{% endif %}">{% for r in field %}{% if quebra and forloop.counter0 == quebra %}<span class="br"></span>{% endif %}<span class="op">{% if antes %}{% if par %}( {% endif %}{{ r.tag }}{% if par %} ){% endif %} {{ r.choice_label }}{% else %}{{ r.choice_label }} {{ r.tag }}{% endif %}</span>{% endfor %}</span>

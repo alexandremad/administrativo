@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-br"><head><meta charset="UTF-8"><title>Administrativo IPDA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:60px auto;padding:0 15px;color:#222}
+h1{color:#000080}
+.cards{display:flex;gap:16px;flex-wrap:wrap}
+.card{flex:1;min-width:240px;border:2px solid #FFD700;border-radius:8px;padding:20px;text-decoration:none;color:#000080}
+.card:hover{background:#fffbe6}.card h2{margin:0 0 8px}.card p{margin:0;color:#444;font-size:14px}
+small a{color:#666}
+</style></head><body>
+<h1>Administrativo IPDA</h1>
+<div class="cards">
+  <a class="card" href="{% url 'obreiros:lista' %}"><h2>Ficha de Obreiro(a)</h2><p>Cadastro, termo de adesão e compromisso religioso.</p></a>
+  <a class="card" href="{% url 'batismo:lista' %}"><h2>Autorização de Batismo</h2><p>Autorização para o batismo nas águas.</p></a>
+  <a class="card" href="{% url 'salao:inicio' %}"><h2>Mudança de Salão</h2><p>Solicitação, declarações do locador, ficha do salão pretendido e contrato de locação.</p></a>
+</div>
+<p><small><a href="{% url 'admin:index' %}">Administração</a></small></p>
+</body></html>

@@ -1,0 +1,84 @@
+{% extends "salao/print_base.html" %}{% load salao_extras %}
+{% block paginas %}
+<!-- FOLHA 1 -->
+<div class="page ct">
+  <table class="ct-head">
+    <tr>
+      <td class="e" rowspan="4">
+        <div class="l1">NOME DO DIRIGENTE OU FINANCEIRA: <span class="val">{{ o.dirigente }}</span></div>
+        <div class="l2">Tel.: <span class="val">{{ o.telefone_dirigente }}</span></div>
+        <div class="l3">Esta IPDA é :<br>Estadual {{ o.tipo_igreja|igual:"estadual" }} Setorial {{ o.tipo_igreja|igual:"setorial" }} Central {{ o.tipo_igreja|igual:"central" }}<br>Regional {{ o.tipo_igreja|igual:"regional" }} Local {{ o.tipo_igreja|igual:"local" }} Casa de Oração {{ o.tipo_igreja|igual:"casa_oracao" }}</div>
+        <div class="l4">(Se Anexo) PERTENCE A SUCURSAL DE: <span class="val">{{ o.pertence_sucursal }}</span></div>
+      </td>
+      <td class="m" rowspan="4"></td>
+      <td class="d" rowspan="4">ETIQUETA/ PROTOCOLO DO SETOR DE CONTRATOS- SEDE MUNDIAL<div class="totvs">TOTVS {{ o.totvs }}</div></td>
+    </tr>
+  </table>
+
+  <div class="ct-titulo">CONTRATO DE LOCAÇÃO NÃO RESIDENCIAL</div>
+
+  <div class="blk">
+    <div class="h">I) LOCADOR (A)</div>
+    <div class="r"><span class="c" style="flex:1">NOME: <span class="val">{{ o.locador_nome }}</span></span></div>
+    <div class="r"><span class="c" style="flex:62">ENDEREÇO: <span class="val">{{ o.locador_endereco }}</span></span><span class="c" style="flex:38">Nº: <span class="val">{{ o.locador_numero }}</span></span></div>
+    <div class="r"><span class="c" style="flex:31">BAIRRO: <span class="val">{{ o.locador_bairro }}</span></span><span class="c" style="flex:31">CIDADE: <span class="val">{{ o.locador_cidade }}</span></span><span class="c" style="flex:38">UF: <span class="val">{{ o.locador_uf }}</span></span></div>
+    <div class="r"><span class="c" style="flex:31">COMPLEMENTO: <span class="val">{{ o.locador_complemento }}</span></span><span class="c" style="flex:31">TELEFONE: <span class="val">{{ o.locador_telefone|default:"(   )" }}</span></span><span class="c" style="flex:38">CEP: <span class="val">{{ o.locador_cep }}</span></span></div>
+    <div class="r last"><span class="c" style="flex:31">ESTADO CIVIL: <span class="val">{{ o.locador_estado_civil }}</span></span><span class="c" style="flex:31">CPF/ CNPJ: <span class="val">{{ o.locador_cpf_cnpj }}</span></span><span class="c" style="flex:38">RG: <span class="val">{{ o.locador_rg }}</span></span></div>
+  </div>
+
+  <div class="blk">
+    <div class="h">II) LOCATÁRIA</div>
+    <div class="b">{{ o.locataria|md }}</div>
+  </div>
+
+  <div class="blk">
+    <div class="h">III) IMÓVEL OBJETO DA LOCAÇÃO</div>
+    <div class="r"><span class="c" style="flex:62">ENDEREÇO: <span class="val">{{ o.imovel_endereco }}</span></span><span class="c" style="flex:38">Nº: <span class="val">{{ o.imovel_numero }}</span></span></div>
+    <div class="r"><span class="c" style="flex:31">BAIRRO: <span class="val">{{ o.imovel_bairro }}</span></span><span class="c" style="flex:31">CIDADE: <span class="val">{{ o.imovel_cidade }}</span></span><span class="c" style="flex:38">UF: <span class="val">{{ o.imovel_uf }}</span></span></div>
+    <div class="r last fin">FINALIDADE DA LOCAÇÃO: {{ o.finalidade }}</div>
+  </div>
+
+  <div class="blk">
+    <div class="h">IV VALOR MENSAL DA LOCAÇÃO:</div>
+    <div class="b">R$ <span class="val">{{ o.valor|dinheiro }}</span> &nbsp; (<span class="val">{{ o.valor_extenso }}</span>).</div>
+    <div class="b topo">O aluguel mensal mencionado acima deverá ser efetuado todo dia &nbsp; <span class="val">{{ o.dia_pagamento|default:"(     )" }}</span> do mês subseqüente ao vencido.</div>
+  </div>
+
+  <div class="blk">
+    <div class="h">V) PRAZO DA LOCAÇÃO:</div>
+    <div class="r last prazo"><span class="c" style="flex:30">TOTAL DE MESES (<span class="val">{{ o.total_meses|default:"  " }}</span>)</span><span class="c" style="flex:20">MESES</span><span class="c" style="flex:25">INÍCIO: <span class="val">{{ o.inicio|data_br }}</span></span><span class="c" style="flex:25">TÉRMINO: <span class="val">{{ o.termino|data_br }}</span></span></div>
+  </div>
+
+  {{ c1|clausulas }}
+</div>
+
+<!-- FOLHA 2 -->
+<div class="page ct">
+  {{ c2|clausulas }}
+
+  <div class="blk">
+    <div class="h">XVI) FIADOR (ES)</div>
+    <div class="r"><span class="c" style="flex:1">NOME: <span class="val">{{ o.fiador1_nome }}</span></span></div>
+    <div class="r"><span class="c" style="flex:50">RG: <span class="val">{{ o.fiador1_rg }}</span></span><span class="c" style="flex:50">CPF: <span class="val">{{ o.fiador1_cpf }}</span></span></div>
+    <div class="r sep"><span class="c" style="flex:1">NOME: <span class="val">{{ o.fiador2_nome }}</span></span></div>
+    <div class="r"><span class="c" style="flex:50">RG: <span class="val">{{ o.fiador2_rg }}</span></span><span class="c" style="flex:50">CPF: <span class="val">{{ o.fiador2_cpf }}</span></span></div>
+    <div class="b topo">{{ o.texto_fiadores|paragrafos }}</div>
+  </div>
+
+  <div class="assin">
+    <div class="cid">CIDADE DE <span class="val">{{ o.cidade_assinatura }}</span>, &nbsp;&nbsp; <span class="val">{{ o.dia_assinatura }}</span> &nbsp; DE &nbsp; <span class="val">{{ o.mes_assinatura }}</span> &nbsp; DE 20<span class="val">{{ o.ano_assinatura }}</span> .</div>
+    <div class="par">
+      <div class="s"><i></i><b>LOCADOR (A)</b><em>{{ o.locador_nome }}</em></div>
+      <div class="s"><i></i><b>LOCATÁRIA<br>IGREJA PENTECOSTAL DEUS É AMOR 43.208.040/0001-36</b></div>
+    </div>
+    <div class="par">
+      <div class="s"><i></i><b>FIADOR</b><em>{{ o.fiador1_nome }}</em></div>
+      <div class="s"><i></i><b>FIADOR</b><em>{{ o.fiador2_nome }}</em></div>
+    </div>
+    <div class="par">
+      <div class="s"><i></i><b>TESTEMUNHA</b><em>{{ o.testemunha1 }}</em></div>
+      <div class="s"><i></i><b>TESTEMUNHA</b><em>{{ o.testemunha2 }}</em></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
